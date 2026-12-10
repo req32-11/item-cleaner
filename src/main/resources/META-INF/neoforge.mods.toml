@@ -15,13 +15,13 @@ description = '''
 [[dependencies.itemcleaner]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.1.0,)"
+versionRange = "[21.1.0,21.2.0)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.itemcleaner]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.1,1.22)"
+versionRange = "[1.21.1,1.21.2)"
 ordering = "NONE"
 side = "BOTH"
