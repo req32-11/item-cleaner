@@ -1,0 +1,58 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+version = '1.21.1-1.0.0'
+group = 'com.req32.itemcleaner'
+base { archivesName = 'itemcleaner' }
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    // 本地补丁仓库：放了一个手工生成的 net.neoforged:minecraft-dependencies:1.21.1 POM。
+    // 原因见 README 里的“网络”一节：官方 maven 被墙，forgecdn 镜像又没这个包。
+    maven {
+        name = 'LocalMinecraftDeps'
+        url = uri(layout.projectDirectory.dir('local-maven'))
+    }
+    mavenCentral()
+}
+
+// ModDevGradle 自己会往项目里塞一个指向 maven.neoforged.net 的仓库，那条线在这台机器上连不通，
+// 统一改写成 forgecdn 镜像。
+repositories.all { repo ->
+    if (repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository) {
+        if (repo.url.toString().contains('maven.neoforged.net')) {
+            repo.url = uri('https://neoforged.forgecdn.net/releases')
+        }
+    }
+}
+
+neoForge {
+    version = "21.1.268"
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        itemcleaner {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
